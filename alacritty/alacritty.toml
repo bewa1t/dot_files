@@ -4,7 +4,7 @@ live_config_reload = true
 
 [font]
 normal = { family = "iMWritingMono Nerd Font", style = "Regular" }
-size = 13
+size = 16
 
 [window]
 dimensions = { columns = 250, lines = 100 }

@@ -10,7 +10,7 @@ dark = "seoul256"
 
 [fonts]
 family = "iMWritingMono Nerd Font"
-size = 13
+size = 16
 
 [window]
 columns = 250

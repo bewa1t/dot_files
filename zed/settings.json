@@ -7,6 +7,9 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "markdown_preview": {
+    "font_size": 16.0
+  },
   "icon_theme": {
     "mode": "dark",
     "light": "Zed (Default)",
@@ -21,13 +24,14 @@
   },
   "autosave": "on_focus_change",
   "cli_default_open_behavior": "existing_window",
-  "agent_ui_font_size": 13.0,
-  "agent_buffer_font_size": 13.0,
+  "agent_ui_font_size": 16.0,
+  "agent_buffer_font_size": 16.0,
   "buffer_font_family": "iMWritingMono Nerd Font",
   "ui_font_family": "iMWritingMono Nerd Font",
   "terminal": {
     "font_family": "iMWritingMono Nerd Font",
-    "font_size": 13.0
+    "font_size": 16.0,
+    "cursor_shape": "bar"
   },
   "git_panel": {
     "tree_view": true
@@ -46,7 +50,7 @@
     "show": "never",
     "thumb": "always"
   },
-  "show_whitespaces": "all",
+  "show_whitespaces": "selection",
   "soft_wrap": "editor_width",
   "agent_servers": {
     "codex-acp": {
@@ -57,8 +61,8 @@
     }
   },
   "base_keymap": "JetBrains",
-  "ui_font_size": 13.0,
-  "buffer_font_size": 13.0,
+  "ui_font_size": 16.0,
+  "buffer_font_size": 16.0,
   "theme": {
     "mode": "light",
     "light": "Seoul256 Light",
@@ -104,6 +108,13 @@
       "editor.wrap_guide": "#d9d9d9",
       // 249 #b2b2b2 -> 251
       "element.active": "#d1d0d1",
+      // Selected list row (completions, pickers): teal #007173 -> xterm 152, so
+      // syntax-colored text stays readable on it.
+      "element.selected": "#afd7d7",
+      "ghost_element.selected": "#afd7d7",
+      // Symbol highlight under the cursor: #a8a8a8 / #949494 -> xterm 252 / 251
+      "editor.document_highlight.read_background": "#d0d0d0",
+      "editor.document_highlight.write_background": "#c6c6c6",
     },
   },
 }

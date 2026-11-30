@@ -11,7 +11,7 @@ config.initial_cols = 140
 config.initial_rows = 40
 
 -- or, changing the font size and color scheme.
-config.font_size = 15
+config.font_size = 16
 config.font = wezterm.font 'iMWritingMono Nerd Font'
 config.default_cursor_style = 'SteadyBar'
 
