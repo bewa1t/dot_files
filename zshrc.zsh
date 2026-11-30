@@ -2,7 +2,7 @@ export PATH="$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH"
 
 DOT_DIR="${${(%):-%x}:A:h}"
 
-# Vim mode in Zed, Claude Code, Codex and Pi: 1 = on, 0 = off.
+# Vim mode in Zed: 1 = on, 0 = off. Claude Code, Codex and Pi always get it.
 # The next new shell applies a change (setup/ai-vim-mode.sh).
 export DOT_VIM_MODE=0
 

@@ -26,10 +26,10 @@ After that, a new shell runs these steps by itself whenever the checked-out
 commit or `DOT_VIM_MODE` changes (e.g. after `git pull`), and retries them if
 one failed. Delete `~/.local/state/dotfiles/setup-done` to force a re-run.
 
-The shell also runs `setup/ai-vim-mode.sh`. It turns vim mode on or off in
-Zed, Claude Code, Codex and Pi (via `pi/modal-editor.ts`) from
-`DOT_VIM_MODE` in `zshrc.zsh`: `1` = on, `0` = off. A new shell applies a
-change.
+The shell also runs `setup/ai-vim-mode.sh`. It turns vim mode on in the input box
+of Claude Code, Codex and Pi (via `pi/modal-editor.ts`); switch it there. It
+turns vim mode on or off in Zed from `DOT_VIM_MODE` in `zshrc.zsh`: `1` = on,
+`0` = off. A new shell applies a change.
 
 ## Layout
 
