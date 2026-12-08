@@ -1,7 +1,6 @@
 #!/bin/sh
-# Vim mode: Zed follows DOT_VIM_MODE (1 = on, 0 = off; zshrc.zsh sets it).
-# The agent CLIs (Claude Code, Codex, Pi) always get vim mode in their input
-# box; switch it there (Claude: /vim, Codex and Pi: their modes). Safe to re-run.
+# Vim mode in Zed, Claude Code, Codex and Pi follows DOT_VIM_MODE
+# (1 = on, 0 = off; zshrc.zsh sets it). Safe to re-run.
 DOT="$(cd "$(dirname "$0")/.." && pwd)"
 has() { command -v "$1" >/dev/null 2>&1 || [ -e "$2" ]; }
 
@@ -16,9 +15,6 @@ f="$DOT/zed/settings.json"
 if grep -q "\"vim_mode\": $off" "$f"; then
   sed -i '' "s/\"vim_mode\": $off/\"vim_mode\": $on/" "$f" && echo "zed: vim_mode $on"
 fi
-
-# Agent CLIs: always on
-on=true claude=vim
 
 if has claude "$HOME/.local/bin/claude"; then
   f="$HOME/.claude/settings.json"

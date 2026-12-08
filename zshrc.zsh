@@ -2,9 +2,14 @@ export PATH="$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH"
 
 DOT_DIR="${${(%):-%x}:A:h}"
 
-# Vim mode in Zed: 1 = on, 0 = off. Claude Code, Codex and Pi always get it.
-# The next new shell applies a change (setup/ai-vim-mode.sh).
-export DOT_VIM_MODE=0
+# Local env vars first: setup and checks read flags from them
+# (e.g. DOT_VIM_MODE, ENABLE_JDTLS).
+source "$DOT_DIR/setup/envs.zsh"
+
+# Vim mode in Zed, Claude Code, Codex and Pi: 1 = on, 0 = off.
+# Default 1; set it per machine in ~/.env/*.sh. The next new shell applies a
+# change (setup/ai-vim-mode.sh).
+export DOT_VIM_MODE=${DOT_VIM_MODE:-1}
 
 # Run the setup/*.sh steps (links, installs, grammar, theme agent) by
 # themselves: once per commit and DOT_VIM_MODE value, so again after a pull
@@ -34,9 +39,6 @@ if [[ -n "$_head" && "$(<"$_stamp")" != "$_key" ]] 2>/dev/null; then
     fi
 fi
 unset _stamp _head _key _failed _step
-
-# Local env vars first: checks read flags from them (e.g. ENABLE_JDTLS).
-source "$DOT_DIR/setup/envs.zsh"
 
 # Checks: warn about missing tools (setup/install.sh installs them).
 source "$DOT_DIR/checks/lib.zsh"

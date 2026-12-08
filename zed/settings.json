@@ -45,7 +45,7 @@
   "session": {
     "trust_all_worktrees": true
   },
-  "vim_mode": false,
+  "vim_mode": true,
   "minimap": {
     "show": "never",
     "thumb": "always"
