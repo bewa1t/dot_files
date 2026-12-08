@@ -2,3 +2,7 @@ alacritty/theme.toml
 env/*.sh
 aliases/*.sh
 zed/prompts/
+micro/buffers/
+micro/backups/
+micro/plug/
+micro/colorschemes/seoul256-auto.micro

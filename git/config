@@ -1,7 +1,5 @@
 # Shared git defaults, linked to ~/.config/git/config. Git reads this and
 # ~/.gitconfig; keep user.name / user.email in ~/.gitconfig (per machine).
-[core]
-	editor = nvim
 [merge]
 	tool = nvimdiff
 	conflictstyle = zdiff3

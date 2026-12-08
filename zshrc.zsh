@@ -7,9 +7,9 @@ DOT_DIR="${${(%):-%x}:A:h}"
 source "$DOT_DIR/setup/envs.zsh"
 
 # Vim mode in Zed, Claude Code, Codex and Pi: 1 = on, 0 = off.
-# Default 1; set it per machine in ~/.env/*.sh. The next new shell applies a
+# Default 0; set it per machine in ~/.env/*.sh. The next new shell applies a
 # change (setup/ai-vim-mode.sh).
-export DOT_VIM_MODE=${DOT_VIM_MODE:-1}
+export DOT_VIM_MODE=${DOT_VIM_MODE:-0}
 
 # Run the setup/*.sh steps (links, installs, grammar, theme agent) by
 # themselves: once per commit and DOT_VIM_MODE value, so again after a pull

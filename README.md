@@ -28,8 +28,9 @@ one failed. Delete `~/.local/state/dotfiles/setup-done` to force a re-run.
 
 The shell also runs `setup/ai-vim-mode.sh`. It turns vim mode on or off in Zed,
 Claude Code, Codex and Pi (via `pi/modal-editor.ts`) from `DOT_VIM_MODE`:
-`1` = on (default), `0` = off. Set it per machine in `~/.env/*.sh`, e.g.
-`export DOT_VIM_MODE=0`. A new shell applies a change.
+`1` = on, `0` = off (default). Set it per machine in `~/.env/*.sh`, e.g.
+`export DOT_VIM_MODE=1`. A new shell applies a change. With `0`, `micro` (always
+installed) is the default editor (`EDITOR`, `VISUAL`, git).
 
 ## Layout
 
@@ -41,18 +42,19 @@ Claude Code, Codex and Pi (via `pi/modal-editor.ts`) from `DOT_VIM_MODE`:
 | `setup/*.sh` | The install steps above (run by hand or by `install.sh`). |
 | `env/` | `~/.env`: local env vars and secrets. `*.sh` is git-ignored. |
 | `aliases/` | `~/.aliases`: local aliases. `*.sh` is git-ignored. |
-| `alacritty/`, `rio/`, `nvim/`, `yazi/`, `zed/` | App configs, linked into `~/.config/` |
+| `alacritty/`, `rio/`, `nvim/`, `micro/`, `yazi/`, `zed/` | App configs, linked into `~/.config/` |
 | `rio/themes/` | Copy of [bewa1t/seoul256-rio](https://github.com/bewa1t/seoul256-rio) (seoul256 dark/light), added with `git subtree`, so clone and pull include it. Get a new version: `git subtree pull --prefix rio/themes https://github.com/bewa1t/seoul256-rio main --squash` |
 | `herdr/config.toml` | herdr config, linked as `~/.config/herdr/config.toml` (only the file) |
-| `git/` | `~/.config/git`: shared git defaults (Neovim as editor and merge tool) and global ignore. Name and email stay in `~/.gitconfig`. |
-| `theme-sync/` | Light/dark theme switcher + its LaunchAgent template |
+| `git/` | `~/.config/git`: shared git defaults (Neovim as merge tool; the editor comes from `EDITOR`) and global ignore. Name and email stay in `~/.gitconfig`. |
+| `theme-sync/` | Light/dark theme switcher (Alacritty, micro) + its LaunchAgent template |
 | `utils/menu_bar/` | Watcher that modifies menu bar hide options on MacBooks |
 
 ## Local-only files
 
 `env/*.sh` and `aliases/*.sh` never get committed. Put machine-specific
 settings there, e.g. `env/cpp_setup.sh` or `aliases/personal.sh`.
-`zed/prompts/` (Zed's prompt library database) is also git-ignored.
+`zed/prompts/` (Zed's prompt library database) is also git-ignored. So are micro's
+history, backups and plugins, and `micro/colorschemes/seoul256-auto.micro`.
 
 ## Adding a tool
 

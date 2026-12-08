@@ -1,0 +1,14 @@
+{
+    "colorscheme": "seoul256-auto",
+    "truecolor": "on",
+    "cursorline": true,
+    "ruler": true,
+    "tabsize": 4,
+    "tabstospaces": true,
+    "autoindent": true,
+    "scrollbar": false,
+    "statusformatl": " $(filename) $(modified)",
+    "statusformatr": "$(opt:filetype) $(line):$(col) ",
+    "savecursor": true,
+    "eofnewline": true
+}

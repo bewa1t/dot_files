@@ -1,8 +1,10 @@
 #!/bin/sh
-# Match Alacritty to the macOS light/dark appearance.
+# Match Alacritty and micro to the macOS light/dark appearance.
 if defaults read -g AppleInterfaceStyle 2>/dev/null | grep -q Dark; then
-  flavor=mocha
+  flavor=mocha micro=seoul256
 else
-  flavor=latte
+  flavor=latte micro=seoul256-light
 fi
 cp ~/.config/alacritty/themes/catppuccin-$flavor.toml ~/.config/alacritty/theme.toml
+d=~/.config/micro/colorschemes
+[ -d "$d" ] && cp "$d/$micro.micro" "$d/seoul256-auto.micro"
